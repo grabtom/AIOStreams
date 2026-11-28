@@ -7,6 +7,9 @@ import { createLive, useLive, type Live } from '@/lib/live-value';
 
 const FOCUS_FILL =
   '[html:not([data-pointer-focus])_&:focus-visible]:shadow-[inset_0_0_0_var(--control)_white] [html:not([data-pointer-focus])_&:focus-visible]:text-black';
+/** A TV paints a background in place of the shadow, which costs it more. */
+const TV_FOCUS_FILL =
+  '[html:not([data-pointer-focus])_&:focus-visible]:bg-white [html:not([data-pointer-focus])_&:focus-visible]:text-black';
 
 type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Stays the same as the label changes, for custom CSS. */
@@ -37,26 +40,26 @@ export function ControlButton({
     follow();
     return shown.subscribe(follow);
   }, [open, shown]);
+  const tv = !!currentHost().tv;
+  const button = (
+    <button
+      type="button"
+      data-ui="player-button"
+      data-name={name}
+      data-focus="own"
+      aria-label={label}
+      className={cn(
+        'flex size-[var(--control)] flex-none items-center justify-center rounded-full text-[length:var(--icon)] text-white/85 hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-40',
+        tv ? ['transition-colors', TV_FOCUS_FILL] : ['transition', FOCUS_FILL],
+        className
+      )}
+      {...props}
+    />
+  );
+  // A remote has no hover, and the label names the button.
+  if (tv) return button;
   return (
-    <Tooltip
-      open={open}
-      onOpenChange={setOpen}
-      trigger={
-        <button
-          type="button"
-          data-ui="player-button"
-          data-name={name}
-          data-focus="own"
-          aria-label={label}
-          className={cn(
-            'flex size-[var(--control)] flex-none items-center justify-center rounded-full text-[length:var(--icon)] text-white/85 transition hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-40',
-            FOCUS_FILL,
-            className
-          )}
-          {...props}
-        />
-      }
-    >
+    <Tooltip open={open} onOpenChange={setOpen} trigger={button}>
       {label}
     </Tooltip>
   );
@@ -99,7 +102,7 @@ export function PlayerAction({
       className={cn(
         'rounded-full',
         tv &&
-          'bg-black/50 backdrop-blur-sm focus-visible:border-white focus-visible:bg-white focus-visible:text-black',
+          'bg-black/50 focus-visible:border-white focus-visible:bg-white focus-visible:text-black',
         className
       )}
       {...props}

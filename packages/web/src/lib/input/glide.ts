@@ -204,7 +204,12 @@ export function glideTo(box: Element, left: number, top: number): void {
   ];
   if (!glides.has(box) && to[0] === box.scrollLeft && to[1] === box.scrollTop)
     return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // A TV jumps along a row: a frame-by-frame scroll there runs on its slow main thread.
+  if (
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (to[0] !== box.scrollLeft &&
+      document.documentElement.hasAttribute('data-tv'))
+  ) {
     glides.delete(box);
     box.scrollTo(...to);
     return;

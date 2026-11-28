@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { PiPauseDuotone, PiPlayDuotone } from 'react-icons/pi';
 import { LuFastForward, LuRotateCcw, LuRotateCw } from 'react-icons/lu';
 import { clock } from '@/lib/format';
+import { currentHost } from '@/lib/hosts';
 
 export function Notice({ text }: { text: string }) {
   return (
@@ -40,6 +41,8 @@ export function useToggleFlash(): [React.ReactNode, (paused: boolean) => void] {
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   React.useEffect(() => () => clearTimeout(timer.current), []);
   const show = React.useCallback((wasPaused: boolean) => {
+    // A TV skips the flash: its state re-renders all the controls on each press.
+    if (currentHost().tv) return;
     clearTimeout(timer.current);
     setFlash({ key: Date.now(), playing: wasPaused });
     timer.current = setTimeout(() => setFlash(null), 200);

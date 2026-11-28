@@ -26,6 +26,13 @@ const PAGE_FADE = {
   transition: { type: 'spring', damping: 28, stiffness: 260, mass: 0.7 },
 } as const;
 
+/** A TV only fades: moving `top` lays the page out again on every frame. */
+const TV_FADE = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 0.15, ease: 'easeOut' },
+} as const;
+
 interface Entry {
   /** New for each page made; a replace on the same path keeps it. */
   id: number;
@@ -104,14 +111,17 @@ const StackPage = React.memo(function StackPage({
   backTo: boolean;
   className: string;
 }) {
+  const fade = document.documentElement.hasAttribute('data-tv')
+    ? TV_FADE
+    : PAGE_FADE;
   return (
     <motion.div
       data-page={pageName(entry.pathname)}
       data-back-to={backTo ? entry.pathname : undefined}
       data-back-y={backTo ? (leftAt.get(entry.key)?.y ?? 0) : undefined}
       data-back-art={backTo ? leftAt.get(entry.key)?.art : undefined}
-      {...PAGE_FADE}
-      initial={entry.still || pageOpening() ? false : PAGE_FADE.initial}
+      {...fade}
+      initial={entry.still || pageOpening() ? false : fade.initial}
       inert={!open}
       className={cn(
         className,

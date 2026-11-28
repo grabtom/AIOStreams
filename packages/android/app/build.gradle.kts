@@ -77,6 +77,8 @@ android {
             buildConfigField("String", "WEB_URL", "\"$webUrl\"")
         }
         release {
+            applicationIdSuffix = ".lite"
+            resValue("string", "app_name", "AIOStreams Lite")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

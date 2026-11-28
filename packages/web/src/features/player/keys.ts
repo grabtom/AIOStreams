@@ -181,7 +181,10 @@ export function usePlayerKeys(keys: PlayerKeys): void {
 
     const playKey = (toggle: () => void): Outcome => {
       const quiet = !k().visible();
+      // A TV shows the controls on a pause, with Play focused for the next press.
+      const pausing = currentHost().tv && !player().state.paused;
       toggle();
+      if (pausing) return focusControls();
       if (quiet) return 'quiet';
     };
     const skip = (sign: number, repeat: boolean): Outcome => {

@@ -7,7 +7,7 @@ import { createLive, useLive, type Live } from '@/lib/live-value';
 
 const FOCUS_FILL =
   '[html:not([data-pointer-focus])_&:focus-visible]:shadow-[inset_0_0_0_var(--control)_white] [html:not([data-pointer-focus])_&:focus-visible]:text-black';
-/** A TV paints a background in place of the shadow, which costs it more. */
+/** On a TV a background fill is cheaper to paint than an inset shadow. */
 const TV_FOCUS_FILL =
   '[html:not([data-pointer-focus])_&:focus-visible]:bg-white [html:not([data-pointer-focus])_&:focus-visible]:text-black';
 
@@ -56,7 +56,7 @@ export function ControlButton({
       {...props}
     />
   );
-  // A remote has no hover, and the label names the button.
+  // A TV skips the tooltip, which opens on every D-pad focus; aria-label names the button.
   if (tv) return button;
   return (
     <Tooltip open={open} onOpenChange={setOpen} trigger={button}>

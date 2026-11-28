@@ -208,6 +208,7 @@ export function glideTo(box: Element, left: number, top: number): void {
   if (
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
     (to[0] !== box.scrollLeft &&
+      to[1] === box.scrollTop &&
       document.documentElement.hasAttribute('data-tv'))
   ) {
     glides.delete(box);

@@ -1,0 +1,23 @@
+{
+  "packages": [
+    {
+      "id": "io.github.viren070.aiostreams",
+      "title": "AIOStreams",
+      "iconUri": "https://raw.githubusercontent.com/grabtom/AIOStreams/main/packages/webos/app/largeIcon.png",
+      "shortDescription": "The AIOStreams app for LG TVs.",
+      "manifest": {
+        "id": "io.github.viren070.aiostreams",
+        "version": "0.17.26030",
+        "type": "native",
+        "title": "AIOStreams",
+        "iconUri": "https://raw.githubusercontent.com/grabtom/AIOStreams/main/packages/webos/app/largeIcon.png",
+        "sourceUrl": "https://github.com/grabtom/AIOStreams",
+        "rootRequired": false,
+        "ipkUrl": "https://github.com/grabtom/AIOStreams/releases/download/webos-nightly/aiostreams-webos-nightly.ipk",
+        "ipkHash": {
+          "sha256": "f62a9e0f5bd26cba38db69c8968860f1a766d14b4ebe70a46dc10dc68959a079"
+        }
+      }
+    }
+  ]
+}
